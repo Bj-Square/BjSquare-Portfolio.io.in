@@ -1,0 +1,1454 @@
+*{
+    margin: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    box-sizing: border-box;
+    text-decoration: none;
+    scroll-behavior: smooth;
+    list-style: none;
+    font-family: calibri;
+    font-weight: 600;
+}
+
+:root{
+    --first-text-color: #12f7ff;
+    --second-text-color: #7cf03d;
+    --third-text-color: #e84393;
+    --forth-text-color: #0082e6;
+    --fifth-text-color: #1b1b1b;
+    --sixth-text-color: #004274;
+    --seventh-text-color: #250821;
+}
+
+html{
+    font-size: 62.5%;
+}
+
+body{
+    color: white;
+    cursor: default;
+}
+
+section{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    padding: 10rem 9% 2rem;
+    background: #1b1b1b;
+    visibility: hidden;
+    opacity: 0;
+    overflow: hidden;
+}
+
+section.active{
+    animation: show-contain .5s linear forwards;
+    animation-delay: 1.2s;
+}
+
+@keyframes show-contain {
+    100%{
+        visibility: visible;
+        opacity: 1;
+        overflow: auto;
+    }
+}
+
+/*------------------- HEADER SECTION ----------------------*/
+
+header{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 2rem 9%;
+    background: #1b1b1b;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 200;
+    visibility: hidden;
+    opacity: 0;
+}
+
+header.active{
+    animation: show-header .2s linear forwards;
+    animation-delay: 1.2s;
+}
+
+@keyframes show-header {
+    100%{
+        visibility: visible;
+        opacity: 1;
+    }
+}
+
+.logo{
+    font-size: 3rem;
+    color: white;
+    font-weight: 700;
+    font-family: cambria;
+}
+
+nav a{
+    font-size: 2rem;
+    color: white;
+    font-weight: 600;
+    margin-left: 3.5rem;
+    transition: .5s;
+}
+
+nav a:hover,
+nav a.active{
+    color: #7cf03d;
+}
+
+#menu-icon{
+    font-size: 4rem;
+    display: none;
+    color: white;
+}
+
+/*------------------- BAR BACKGROUND ----------------------*/
+
+.bars-box{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+}
+
+.bars-box .bar{
+    width: 100%;
+    height: 100%;
+    background: #1b1b1b;
+    animation: hide-bars .5s ease-in-out both;
+    animation-delay: calc(.1s * var(--i));
+}
+
+@keyframes hide-bars {
+    0%{
+        transform: translateY(0%);
+    }
+    100%{
+        transform: translateY(-100%);
+    }
+}
+
+.bars-box.active .bar{
+    animation: show-bars .5s ease-in-out both;
+    animation-delay: calc(.1s * var(--i));
+}
+
+@keyframes show-bars {
+    0%{
+        transform: translateY(-100%);
+    }
+    100%{
+        transform: translateY(0);
+    }
+}
+
+/*------------------- HOME SECTION ----------------------*/
+
+.home{
+    display: flex;
+    align-items: center;
+    gap: 5rem;
+}
+
+.home-detail h1{
+    font-size: clamp(3.5rem, 10vw, 8.5rem);
+}
+
+.home-detail h3{
+    display: inline-block;
+    font-size: 3.2rem;
+}
+
+.home-detail h3 span{
+    position: relative;
+    display: inline-block;
+    color: transparent;
+    animation: display 16s linear infinite;
+    animation-delay: calc(-4s * var(--i));
+}
+
+@keyframes display {
+    25%,100%{
+        display: none;
+    }
+}
+
+.home-detail h3 span::before{
+    content: attr(data-text);
+    position: absolute;
+    width: 0;
+    border-right: .2rem solid #7cf03d;
+    color: #7cf03d;
+    white-space: nowrap;
+    overflow: hidden;
+    animation: fill-color 4s linear infinite;
+}
+
+@keyframes fill-color {
+    10%,100%{
+        width: 0;
+    }
+    70%,90%{
+        width: 100%;
+    }
+}
+ 
+.home-detail p{
+    font-size: 2rem;
+    line-height: 30px;
+    margin: 3rem 0;
+}
+
+.home-detail .btn-sci{
+    display: flex;
+    align-items: center;
+}
+
+.btn{
+    display: inline-block;
+    padding: 1rem 3rem;
+    border: .2rem solid #7cf03d;
+    background: #7cf03d;
+    color: #1b1b1b;
+    border-radius: 4rem;
+    font-size: 1.6rem;
+    font-weight: 600;
+    transition: all .2s ease;
+}
+
+.btn:hover{
+    box-shadow: 0 0 1rem #7cf03d;
+}
+
+.home-detail .btn-sci .sci{
+    margin-left: 2rem;
+}
+
+.home-detail .btn-sci .sci a{
+    display: inline-flex;
+    padding: .8rem;
+    border: .2rem solid #7cf03d;
+    border-radius: 50%;
+    font-size: 2rem;
+    color: #7cf03d;
+    margin: 0 .8rem;
+    transition: all .5s ease;
+}
+
+.home-detail .btn-sci .sci a:hover{
+    background: #7cf03d;
+    color: #1b1b1b;
+    box-shadow: 0 0 1rem #7cf03d;
+}
+
+.home-img .img-box{
+    position: relative;
+    width: 32vw;
+    height: 32vw;
+    border-radius: 50%;
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.home-img .img-box::before,
+.home-img .img-box::after{
+    position: absolute;
+    content: '';
+    width: 50rem;
+    height: 50rem;
+    background: conic-gradient(transparent, transparent, transparent, #7cf03d);
+    transform: rotate(0deg);
+    animation: rotatecircle 10s linear infinite;
+}
+
+.home-img .img-box::before{
+    animation-delay: -5s;
+}
+
+@keyframes rotatecircle {
+    100%{
+        transform: rotate(360deg);
+    }
+}
+
+.home-img .img-box .img-item{
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #1b1b1b;
+    border-radius: 50%;
+    border: .01rem solid #1b1b1b;
+    display: flex;
+    justify-content: center;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.home-img .img-box .img-item img{
+    position: absolute;
+    top: 3rem;
+    display: block;
+    width: 75%;
+    object-fit: cover;
+    mix-blend-mode: lighten;
+}
+
+/*------------------- SERVICE SECTION ----------------------*/
+
+.heading{
+    font-size: 4.5rem;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.heading span{
+    color: #7cf03d;
+}
+
+.service-container{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(30rem, 1fr));
+    gap: 2rem;
+}
+
+.service-container .service-box{
+    padding: 3rem 2.5rem;
+    background: rgb(255, 255, 255, 0.1);
+    border: .2rem solid rgb(255, 255, 255, 0.1);
+    border-radius: 1rem;
+    transition: .5s;
+}
+
+.service-container .service-box:hover{
+    border-color: #7cf03d;
+    transform: scale(1.02);
+    background: #004274;
+}
+
+.service-box .icons{
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    transition: .5s;
+}
+
+.service-box:hover .icons :not(a i){
+    color: #7cf03d;
+}
+
+.service-box .icons i{
+    font-size: 4.5rem;
+}
+
+.service-box .icons a{
+    display: inline-flex;
+    background: white;
+    border-radius: 50%;
+    padding: 1rem;
+    transition: .5s;
+}
+
+.service-box .icons a:hover{
+    background: #7cf03d;
+    transform: rotate(-45deg);
+}
+
+.service-box .icons a i{
+    font-size: 3rem;
+    color: #1b1b1b;
+    transform: rotate(225deg);
+    transition: .5s;
+}
+
+.service-box:hover .icons a i{
+    transform: rotate(180deg);
+}
+
+.service-box h3{
+    font-size: 3.5rem;
+    margin: .5rem 0 2rem;
+}
+
+.service-box:hover h3{
+    text-decoration: underline;
+    color: #7cf03d;
+}
+
+.service-box p{
+    font-size: 2.2rem;
+    font-weight: 100;
+    text-transform: capitalize;
+}
+
+/*------------------- RESUME SECTION ----------------------*/
+
+.resume-container{
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 5rem;
+}
+
+.resume-box h2{
+    font-size: 4.5rem;
+}
+
+.resume-box .desc{
+    margin: 2rem 0 2.5rem;
+    font-family: cambria;
+    font-size: 1.8rem;
+    text-align: justify;
+    font-weight: 400;
+    color: rgb(255, 255, 255, 0.7);
+}
+
+.resume-box .resume-btn{
+    width: 100%;
+    height: 5.3rem;
+    background-color: rgb(255, 255, 255, 0.1);
+    border: .2rem solid rgb(255, 255, 255, 0.1);
+    font-size: 2rem;
+    color: white;
+    font-weight: 500;
+    margin-bottom: 2rem;
+    border-radius: .8rem;
+    cursor: pointer;
+    transition: .5s;
+}
+
+.resume-box .resume-btn:hover{
+    color: #7cf03d;
+    border-color: #7cf03d;
+}
+
+.resume-box .resume-btn.active{
+    background: #7cf03d;
+    color: #1b1b1b;
+    font-weight: 600;
+}
+
+.resume-detail{
+    display: none;
+}
+
+.resume-detail.active{
+    display: block;
+}
+
+.resume-box .heading{
+    font-size: 3.5rem;
+    text-align: left;
+}
+
+.resume-box .paragraph{
+    font-size: 2rem;
+    font-weight: 400;
+    margin-bottom: 20px;
+}
+
+.resume-list{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100%, 1fr));
+    gap: 2rem;
+    height: 50rem;
+    overflow: auto;
+}
+
+.resume-list::-webkit-scrollbar{
+    width: 0.7rem;
+}
+
+.resume-list::-webkit-scrollbar-thumb{
+    background-color: transparent;
+    border-radius: 1rem;
+}
+
+.resume-list:hover::-webkit-scrollbar-thumb{
+    background: #7cf03d;
+}
+
+.resume-list .resume-item{
+    background: rgb(255, 255, 255, 0.1);
+    border-radius: .8rem;
+    padding: 3rem 2.5rem;
+    height: calc((45rem - 2rem) / 2);
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    border: .2rem solid rgb(255, 255, 255, 0.1);
+}
+
+.resume-list .resume-item:hover{
+    border: .2rem solid #7cf03d;
+    background: #004274;
+}
+
+.resume-list .resume-item h3{
+    font-size: 3rem;
+    font-family: cambria;
+    position: relative;
+    margin-bottom: 35px;
+    text-transform: uppercase;
+}
+
+.resume-list .resume-item p{
+    font-size: 2rem;
+    font-weight: 400;
+    font-style: italic;
+}
+
+/*------------------- RESUME SECTION - EXPERIENCE ----------------------*/
+
+.experience .resume-list{
+    height: 45rem;
+}
+
+.experience .resume-list .resume-item h3::before{
+    position: absolute;
+    content: '';
+    width: 20%;
+    height: 15%;
+    border-radius: 50px;
+    bottom: -25%;
+    left: 0;
+    background: #7cf03d;
+}
+
+.experience .resume-list .resume-item h3::after{
+    position: absolute;
+    content: '';
+    width: 10%;
+    height: 15%;
+    border-radius: 50px;
+    bottom: -50%;
+    left: 0;
+    background: #7cf03d;
+}
+
+/*------------------- RESUME SECTION - EDUCATION ----------------------*/
+
+.education .resume-list{
+    grid-template-columns: repeat(auto-fit, minmax(100%, 1fr));
+    height: 70rem;
+}
+
+.education .resume-item .year{
+    color: #7cf03d;
+    font-size: 2rem;
+    font-style: normal;
+    font-family: cambria;
+}
+
+.education .resume-list .resume-item h3{
+    margin: 1rem 0px .5rem;
+}
+
+.education .resume-item{
+    position: relative;
+    overflow: hidden;
+}
+
+.education .resume-item button,
+.education .resume-item label{
+    position: absolute;
+    top: -30%;
+    right: 5%;
+    margin: 1rem 0px;
+    padding: 1rem 1.5rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    font-family: cambria;
+    font-style: italic;
+    border: .1rem solid #7cf03d;
+    border-radius: 20px;
+    background: none;
+    color: #7cf03d;
+    cursor: pointer;
+    transition: .5s;
+}
+
+.education .resume-item:hover button,
+.education .resume-item:hover label{
+    top: 10%;
+}
+
+.education .resume-item button:hover,
+.education .resume-item label:hover{
+    background: #7cf03d;
+    color: #1b1b1b;
+}
+
+/*------------------- RESUME SECTION - EDUCATION (MARKSHEET) ----------------------*/
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Show when active */
+
+.overlay:target {
+  display: flex;
+}
+
+.overlay iframe {
+  width: 80%;
+  height: 80%;
+  border: none;
+  border-radius: 10px;
+  box-shadow: 0 0 20px #000;
+  background: #fff;
+}
+
+.close {
+  position: absolute;
+  top: 100px;
+  right: 30px;
+  font-size: 30px;
+  color: #fff;
+  text-decoration: none;
+}
+
+/*------------------- RESUME SECTION - SKILL ----------------------*/
+
+.skill .resume-list{
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    height: 70rem;
+}
+
+.skill .resume-item{
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: .5s;
+}
+
+.skill .resume-item:hover{
+    background: #004274;
+}
+
+.skill .resume-item img{
+    transition: .5s;
+}
+
+.skill .resume-item:hover img{
+    scale: .5;
+}
+
+.skill .resume-item:hover span{
+    opacity: 1;
+}
+
+.resume-item span{
+    position: absolute;
+    bottom: -20%;
+    font-size: 3rem;
+    text-align: center;
+    width: 100%;
+    transition: .5s;
+}
+
+.resume-item:hover span{
+    color: #7cf03d;
+    bottom: 10%;
+}
+
+.resume-item .span{
+    position: absolute;
+    top: -20%;
+    font-size: 3rem;
+    text-align: center;
+    width: 100%;
+    transition: .5s;
+}
+
+.resume-item:hover .span{
+    color: white;
+    top: 10%;
+}
+
+/*------------------- RESUME SECTION - ABOUT ME ----------------------*/
+
+.about .resume-list{
+    grid-template-columns: repeat(auto-fit, minmax(25rem, 1fr));
+    height: 50rem;
+}
+
+.about .resume-item{
+    height: auto;
+    padding: 0 0 .5rem;
+    background-color: transparent;
+    border: none;
+}
+
+.about .resume-item:hover{
+    border: none;
+    background: none;
+}
+
+.about .resume-item p{
+    color: rgb(255, 255, 255, 0.7);
+    display: flex;
+    flex-direction: column;
+}
+
+.about .resume-item p span{
+    color: white;
+    position: relative;
+    display: flex;
+    top: 0;
+    font-size: 2rem;
+}
+
+/*------------------- RESUME SECTION - HOBBIES ----------------------*/
+
+.hobbies .resume-list{
+    grid-template-columns: repeat(auto-fit, minmax(100%, 1fr));
+    height: 45rem;
+    padding-left: 5%;
+}
+
+.hobbies .resume-list .resume-item p span,
+.hobbies .resume-list .resume-item p{
+    position: relative;
+    font-style: normal;
+}
+
+.hobbies .resume-list .resume-item p span::before{
+    position: absolute;
+    top: 5px;
+    left: -5%;
+    content: '';
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: rgb(255, 255, 255, 0.7);
+}
+
+/*------------------- PORTFOLIO SECTION ----------------------*/
+
+.portfolio-container{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+}
+
+.portfolio-detail{
+    display: none;
+}
+
+.portfolio-detail.active{
+    display: block;
+}
+
+.portfolio-box .num{
+    font-size: 8rem;
+    -webkit-text-stroke: .07rem white;
+    color: transparent;
+    line-height: 1;
+}
+
+.portfolio-box h3{
+    font-size: 3.5rem;
+    margin: .8rem 0 2rem;
+    color: white;
+}
+
+.portfolio-box .tech{
+    margin: 2rem 0;
+    font-size: 2rem;
+    color: #7cf03d;
+    border-bottom: .1rem solid white;
+    padding-bottom: 2rem;
+}
+
+.portfolio-box .tech p span{
+    color: rgb(255, 255, 255, 0.7);
+}
+
+.portfolio-box .live-github a{
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 1.3rem;
+    font-size: 2.5rem;
+    color: white;
+    border-radius: 50%;
+    background: rgb(255, 255, 255, 0.3);
+    transition: .5s;
+}
+
+.portfolio-box .live-github a:hover{
+    color: #7cf03d;
+}
+
+.portfolio-box .live-github a:first-child{
+    margin-right: 1.5rem;
+}
+
+.portfolio-box .live-github a:first-child i{
+    transform: rotate(135deg);
+}
+
+.portfolio-box .live-github a span{
+    position: absolute;
+    top: -60%;
+    left: 50%;
+    transform: translateX(-50%) scale(.9);
+    font-size: 1.6rem;
+    white-space: nowrap;
+    padding: .5rem 1rem;
+    border-radius: .6rem;
+    pointer-events: none;
+    background: white;
+    color: #1b1b1b;
+    opacity: 0;
+    transition: .2s;
+}
+
+.portfolio-box .live-github a:hover span{
+    top: -70%;
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+}
+
+.portfolio-box .portfolio-carousel{
+    width: 100%;
+    height: 45rem;
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+.portfolio-carousel .img-slide{
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 100%;
+    gap: 2rem;
+    height: inherit;
+    transition: .5s;
+}
+
+.portfolio-carousel .img-item{
+    height: inherit;
+}
+
+.portfolio-carousel .img-item img{
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 1rem;
+}
+
+.portfolio-box .navigation{
+    text-align: right;
+    margin-top: 2rem;
+}
+
+.portfolio-box .navigation button{
+    display: inline-flex;
+    padding: .4rem;
+    background: #1b1b1b;
+    border: .2rem solid white;
+    border-radius: .6rem;
+    font-size: 4rem;
+    color: white;
+    cursor: pointer;
+}
+
+.portfolio-box .navigation button:hover{
+    border-color: #7cf03d;
+    color: #7cf03d;
+}
+
+.portfolio-box .navigation button.disabled{
+    border-color: rgb(255, 255, 255, 0.3);
+    color: rgb(255, 255, 255, 0.3);
+    cursor: no-drop;
+}
+
+.portfolio-box .navigation .arrow-right{
+    margin-left: 1.5rem;
+}
+
+/*------------------- CONTACT SECTION ----------------------*/
+
+.contact-container{
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 3rem;
+}
+
+.contact-container .contain-box:first-child{
+    align-self: center;
+}
+
+.contact-box h2{
+    font-size: 4.5rem;
+}
+
+.contact-box p{
+    font-size: 1.6rem;
+}
+
+.contact-box .desc{
+    margin: 1.5rem 0 2.5rem;
+    font-size: 2rem;
+    font-weight: 400;
+    font-style: italic;
+    color: rgb(255, 255, 255, 0.5);
+}
+
+.contact-box .contact-detail{
+    display: flex;
+    align-items: center;
+    margin: 2rem 0;
+}
+
+.contact-detail i{
+    display: inline-flex;
+    background: rgb(255, 255, 255, 0.3);
+    color: #7cf03d;
+    font-size: 3rem;
+    padding: .8rem;
+    border-radius: .6rem;
+    margin-right: 1.5rem;
+}
+
+.contact-detail p:first-child{
+    color: #7cf03d;
+    font-weight: 100;
+}
+
+.contact-box form{
+    background: rgb(255, 255, 255, 0.07);
+    padding: 2.5rem 3.5rem 3.5rem;
+    border-radius: 1rem;
+    text-align: center;
+}
+
+.contact-box .heading{
+    font-size: 3.5rem;
+}
+
+.contact-box .field-box{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+
+.contact-box .field-box input,
+.contact-box .field-box textarea{
+    padding: 1.5rem;
+    background: #1b1b1b;
+    border: .15rem solid #1b1b1b;
+    border-radius: .6rem;
+    font-size: 1.6rem;
+    color: #7cf03d;
+    text-transform: uppercase;
+}
+
+.contact-box .field-box input::placeholder,
+.contact-box .field-box textarea::placeholder{
+    color: rgb(255, 255, 255, 0.5);
+    text-transform: capitalize;
+}
+
+.contact-box .field-box textarea{
+    grid-column: 1 / -1;
+    height: 26rem;
+    resize: none;
+}
+
+.contact-box .field-box input:focus,
+.contact-box .field-box textarea:focus{
+    border-color: #7cf03d;
+}
+
+.contact-box .field-box input:focus::placeholder,
+.contact-box .field-box textarea:focus::placeholder{
+    color: #7cf03d;
+}
+
+.contact-box .btn{
+    background: none;
+    margin-top: 2rem;
+    cursor: pointer;
+    color: #7cf03d;
+}
+
+.contact-box .btn:hover{
+    color: #1b1b1b;
+    background: #7cf03d;
+}
+
+/*------------------- MOBILE VIEW ----------------------*/
+
+@media screen and (max-width:1200px) {
+    html{
+        font-size: 55%;
+    }
+
+    .overlay iframe{
+        margin-top: 5%;
+    }
+
+    .close{
+        right: 5%;
+        top: 10%;
+    }
+}
+
+@media screen and (max-width:1000px) {
+
+    header{
+        padding: 2rem 4%;
+    }
+
+    .home .home-detail .btn-sci .sci a{
+        border-color: white;
+        color: white;
+    }
+
+    section{
+        padding: 10rem 4% 2rem;
+    }
+
+    .service .heading{
+        margin-top: -20px;
+    }
+    
+    .service .service-container{
+        margin-top: -10px;
+    }
+
+    .resume .resume-container .education .resume-list,
+    .resume .resume-container .skill .resume-list{
+        height: 55rem;
+    }
+
+    .resume .resume-container .skill .resume-list .span{
+        top: 10%;
+        font-size: 2rem;
+        display: none;
+    }
+
+    .resume .resume-container .skill .resume-list span{
+        bottom: 10%;
+        font-size: 2rem;
+        display: none;
+    }
+
+    .resume .resume-container .skill .resume-list .resume-item:hover span,
+    .resume .resume-container .skill .resume-list .resume-item:hover .span{
+        display: block;
+    }
+
+    .resume .resume-container .about .resume-list{
+        height: 35rem;
+    }
+
+    .resume .resume-container .hobbies .resume-list{
+        height: 45rem;
+    }
+
+    .contact-box form .btn{
+        background: #7cf03d;
+        color: black;
+    }
+
+}
+
+@media screen and (max-width:830px) {
+
+    .service .heading{
+        position: fixed;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        top: 13%;
+        left: 0;
+        width: 100%;
+        height: 10%;
+        z-index: 10;
+        background: #1b1b1b;
+    }
+
+    .overlay iframe{
+        margin-top: 8%;
+    }
+
+    .close{
+        top: 13%;
+    }
+
+    .service .heading span{
+        margin-left: 8px;
+    }
+
+    .service .service-container{
+        margin-top: 8%;
+    }
+
+    .service .service-container .service-box{
+        background: #004274;
+    }
+
+    .service .service-container .service-box .icons a{
+        transform: rotate(-45deg);
+        background: #7cf03d;
+    }
+
+    .resume .resume-container .resume-box .resume-detail .resume-list{
+        height: 50rem;
+    }
+
+    .resume-detail.experience .resume-list .resume-item,
+    .resume-detail.education .resume-list .resume-item,
+    .resume-detail.skill .resume-list .resume-item{
+        background: #004274;
+    }
+
+    .experience .resume-list .resume-item:last-child{
+        margin-top: -30px;
+    }
+
+    .education .resume-list h3{
+        font-size: 2rem;
+    }
+
+    .education .resume-list .company{
+        font-size: 1.7rem;
+    }
+
+    .education .resume-list .mark-btn{
+        position: relative;
+        height: 100%;
+        margin-top: .5rem;
+    }
+
+    .education .resume-list .mark-btn button{
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: #7cf03d;
+        color: #1b1b1b;
+        border-radius: 0px;
+    }
+
+    .about .resume-list{
+        grid-template-columns: repeat(1, 1fr);
+        max-height: 30rem;
+    }
+
+    .resume-detail.about .resume-list .resume-item p{
+        flex-direction: row;
+        border-bottom: .1rem solid rgb(255, 255, 255, 0.5);
+        justify-content: space-between;
+    }
+
+    .resume-detail.about .resume-list .resume-item p span{
+        width: 60%;
+        margin-left: 5%;
+    }
+
+    .hobbies .resume-list{
+        max-height: 65rem;
+    }
+
+    .resume-detail.hobbies .resume-list .resume-item p{
+        flex-direction: column;
+        align-items: baseline;
+        border: none;
+    }
+
+    .resume-detail.hobbies .resume-list .resume-item p span::before{
+        left: -15%;
+    }
+    
+    .contact-box .field-box{
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contact-box .btn{
+        background: #7cf03d;
+        color: #1b1b1b;
+    }
+}
+
+@media screen and (max-width:780px) {
+    #menu-icon{
+        display: block;
+    }
+
+    .overlay iframe{
+        margin-top: 10%;
+    }
+
+    .close{
+        top: 15%;
+    }
+
+    nav{
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        padding: 1rem 0;
+        background: #1b1b1b;
+        border-top: .1rem solid rgba(0, 0, 0, 0.2);
+        box-shadow: 0 .5rem 1rem rgba(0, 0, 0, 0.2);
+        text-align: center;
+        display: none;
+    }
+
+    nav.active{
+        display: block;
+    }
+
+    nav a{
+        display: block;
+        margin: 4rem 0;
+    }
+
+    .home{
+        flex-direction: column-reverse;
+        justify-content: center;
+        gap: 2rem;
+    }
+
+    .home-img .img-box{
+        width: 35rem;
+        height: 35rem;
+    }
+
+    .resume-container,
+    .portfolio-container,
+    .contact-container{
+        grid-template-columns: 1fr;
+    }
+
+    .resume-container{
+        gap: 3rem;
+    }
+
+    .portfolio-container .portfolio-box:first-child{
+        order: 1;
+    }
+
+    .contact-box .field-box{
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media screen and (max-width:610px) {
+    .home-img .img-box{
+        width: 30rem;
+        height: 30rem;
+    }
+
+    .contact-box .field-box{
+        grid-template-columns: 1fr;
+    }
+
+    .overlay iframe{
+        margin-top: 13%;
+    }
+
+    .close{
+        top: 13%;
+    }
+}
+
+@media screen and (max-width:460px) {
+    html{
+        font-size: 50%;
+    }
+
+    .overlay iframe{
+        height: 80%;
+        margin-top: 25%;
+    }
+
+    .close{
+        right: 7%;
+        top: 10%;
+    }
+}
+
+@media screen and (max-width:400px) {
+    .home-detail,
+    .resume-box h2,
+    .resume-box .heading,
+    .resume-box .desc,
+    .resume-detail.about .resume-item{
+        text-align: center;
+    }
+
+    .home-detail .btn-sci{
+        flex-direction: column-reverse;
+    }
+
+    .home-detail .btn-sci .sci{
+        margin-left: 0px;
+        margin-bottom: 2rem;
+    }
+
+    .contact-box form{
+        padding: 2.5rem 3rem 3.5rem;
+    }
+
+    .contact-box h2{
+        font-size: 3.5rem;
+    }
+
+    /*============== MY KNOWLEDGE ================*/
+
+    .home-detail .btn-sci .sci a{
+        border-color: white;
+        color: white;
+    }
+
+    .home-detail .btn-sci .btn{
+        background: #7cf03d;
+        box-shadow: 0 0 1rem #7cf03d;
+        color: #1b1b1b;
+    }
+
+    .service .heading{
+        position: fixed;
+        top: 10%;
+        width: 100%;
+        z-index: 10;
+        background: #1b1b1b;
+    }
+
+    .service .service-container{
+        margin-top: 10%;
+    }
+
+    .service .service-container .service-box{
+        background: #004274;
+    }
+
+    .service .service-container .service-box .icons a{
+        transform: rotate(-45deg);
+        background: #7cf03d;
+    }
+
+    .resume .resume-container .resume-box .resume-detail .resume-list{
+        height: 65rem;
+    }
+
+    .resume-detail.experience .resume-list .resume-item,
+    .resume-detail.education .resume-list .resume-item,
+    .resume-detail.skill .resume-list .resume-item{
+        background: #004274;
+    }
+    
+    .experience .resume-list .resume-item:last-child{
+        margin-top: -150px;
+    }
+
+    .education .resume-list h3{
+        font-size: 2rem;
+    }
+
+    .education .resume-list .company{
+        font-size: 1.7rem;
+    }
+
+    .education .resume-list .mark-btn{
+        position: relative;
+        height: 100%;
+        margin-top: .5rem;
+    }
+
+    .education .resume-list .mark-btn button{
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: #7cf03d;
+        color: #1b1b1b;
+        border-radius: 0px;
+    }
+
+    .about .resume-list{
+        max-height: 40rem;
+    }
+
+    .resume-detail.about .resume-list .resume-item p{
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .resume-detail.about .resume-list .resume-item p span{
+        width: 60%;
+    }
+
+    .hobbies .resume-list{
+        max-height: 65rem;
+    }
+
+    .resume-detail.hobbies .resume-list .resume-item p{
+        flex-direction: column;
+        align-items: baseline;
+        margin-left: 10%;
+    }
+
+    .resume-detail.hobbies .resume-list .resume-item p span::before{
+        left: -15%;
+    }
+
+    .portfolio-carousel .img-item img{
+        max-height: 80%;
+    }
+
+    .portfolio-box .navigation{
+        margin-top: -6rem;
+        z-index: 100;
+        position: absolute;
+        top: 75%;
+        right: 5%;
+    }
+
+    .portfolio-box:first-child{
+        margin-top: -11rem;
+        position: relative;
+    }
+
+    .portfolio-box .portfolio-detail h3{
+        font-size: 2.5rem;
+    }
+
+    .portfolio-box .portfolio-detail .tech{
+        font-size: 2rem;
+    }
+
+    .portfolio-box .portfolio-detail .live-github a,
+    .contact-box .btn{
+        background: #7cf03d;
+        color: #1b1b1b;
+    }
+}
